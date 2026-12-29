@@ -526,7 +526,6 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
 /* ===== 第 60 版：質感調整（版面節奏、層次，仍不用陰影、漸層、圓角） ===== */
 .wrap{max-width:1320px}
-@media (min-width:1100px){.site-hd-in{max-width:1320px}}
 
 /* 工具列：只有主要動作用實心按鈕，其餘改成文字按鈕，減少框框 */
 button.txt{border:0;background:none;padding:0 8px;color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
@@ -700,3 +699,8 @@ header.site-hd{background:var(--head)!important;border-bottom-color:var(--head)}
 .tscroll th:last-child,.tscroll td:last-child{padding-right:16px}
 .seg input:checked+label{background:var(--accent);color:var(--on)}
 button:not(.primary):not(.sm):not([role=tab]){border-color:var(--field)}
+
+/* 滿版靠左 */
+.wrap{max-width:none;margin:0}
+@media (min-width:768px){.wrap{padding:24px 24px 64px}}
+.site-hd .save+.hd-help{margin-left:0}
