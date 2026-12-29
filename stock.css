@@ -601,3 +601,46 @@ input:hover,select:hover,textarea:hover{border-color:var(--ink)}
   #viewOverview .stack>section:has(#holdWrap),#viewOverview .stack>section:has(#watchWrap){display:block}
   #viewOverview .stack>section:has(#holdWrap)>h2,#viewOverview .stack>section:has(#watchWrap)>h2{position:relative;top:auto;margin:0 0 8px}
 }
+
+/* ===== 第 61 版：石板灰藍色系（依使用者提供的「本嗓 Studio」畫面取色）=====
+   只改顏色變數；字體、間距、版面規則不變。site.css 的其他網站仍是淺色，要四站一起換就改 site.css。 */
+:root{
+  color-scheme:dark;
+  --paper:#45525A;    /* 背景 */
+  --surface:#525F67;  /* 輸入框、表格、次要按鈕底色 */
+  --ink:#F4F7F8;      /* 主要文字 */
+  --muted:#BCC5CA;    /* 次要文字 */
+  --line:#5E6B73;     /* 分隔線 */
+  --field:#85929A;    /* 輸入框框線 */
+  --selected:#5B6A71; /* 目前選取的項目 */
+  --accent:#C3D9EE;   /* 連結、主要按鈕、焦點框 */
+  /* 資料色：深底上要看得清楚，紅綠調亮 */
+  --up:#FFADA3; --down:#9ADBB4;
+  --b-core:#C3D9EE; --b-stalwart:#9FC7C9; --b-fast:#D1B583; --b-slow:#C4B3DA; --b-bond:#8FB3D1; --b-other:#9AA5AB; --b-div:#D9A9B9; --b-cash:#5B6A71;
+  --d-over:#E8C88F;
+}
+/* 主要按鈕：淺藍底、深色字（同參考畫面的「播放」） */
+button.primary,button.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+button.primary:hover{border-color:var(--ink)}
+/* 粗線改用框線色，避免白線太搶 */
+.tiles,.scores{border-top-color:var(--field)}
+.htable th,.yt th,.ptab th{border-bottom-color:var(--field)}
+/* 表格與卡片區塊用面板色襯底，像參考畫面的歌詞表 */
+.tscroll{background:var(--surface);border:1px solid var(--field);padding:0 16px}
+.htable tbody tr:hover td{background:var(--selected)}
+.htable tbody tr:hover td.name b{color:var(--ink)}
+/* 頁首與分頁列 */
+.site-hd{border-bottom-color:var(--line)}
+.toolrow{border-bottom-color:var(--line)}
+/* 遮罩：深色半透明，不是白色 */
+.wiz{background:color-mix(in srgb,var(--paper) 80%,transparent)}
+#tourHole{outline-color:color-mix(in srgb,var(--paper) 78%,transparent);border-color:var(--accent)}
+#tourCard{background:var(--surface);border-color:var(--field)}
+.wizbox{background:var(--surface);border-color:var(--field)}
+#tip{background:var(--selected);color:var(--ink);border:1px solid var(--field)}
+/* 狀態與標籤 */
+.pill.no{border-color:var(--ink)}
+.cand.good,.qo.sel,.opt.sel,.pcard.sel{border-color:var(--accent)}
+input:hover,select:hover,textarea:hover{border-color:var(--muted)}
+select option{background:var(--surface);color:var(--ink)}
+.htable td:nth-child(2){white-space:nowrap}
