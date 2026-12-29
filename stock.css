@@ -317,7 +317,7 @@ td.n,th.n{font-family:var(--font-body);padding-left:16px}
 .htable td{padding:8px 0}
 .htable td+td,.htable th+th{padding-left:16px}
 .htable td.name small{font-family:var(--font-body);color:var(--muted)}
-.htable tbody tr:hover td{background:var(--selected)}
+.htable tbody tr:hover td{background:var(--side)}
 .tscroll{overflow-x:auto;margin:0;padding:0}
 tr.editing td{background:var(--selected)}
 
@@ -602,32 +602,35 @@ input:hover,select:hover,textarea:hover{border-color:var(--ink)}
   #viewOverview .stack>section:has(#holdWrap)>h2,#viewOverview .stack>section:has(#watchWrap)>h2{position:relative;top:auto;margin:0 0 8px}
 }
 
-/* ===== 第 61 版：石板灰藍色系（依使用者提供的「本嗓 Studio」畫面取色）=====
-   只改顏色變數；字體、間距、版面規則不變。site.css 的其他網站仍是淺色，要四站一起換就改 site.css。 */
+/* ===== 第 63 版：深灰霧藍（莫蘭迪，深底）。全站顏色只在這一段設定 ===== */
 :root{
   color-scheme:dark;
-  --paper:#45525A;    /* 背景 */
-  --surface:#525F67;  /* 輸入框、表格、次要按鈕底色 */
-  --ink:#F4F7F8;      /* 主要文字 */
-  --muted:#BCC5CA;    /* 次要文字 */
-  --line:#5E6B73;     /* 分隔線 */
-  --field:#85929A;    /* 輸入框框線 */
-  --selected:#5B6A71; /* 目前選取的項目 */
-  --accent:#C3D9EE;   /* 連結、主要按鈕、焦點框 */
-  /* 資料色：深底上要看得清楚，紅綠調亮 */
-  --up:#FFADA3; --down:#9ADBB4;
-  --b-core:#C3D9EE; --b-stalwart:#9FC7C9; --b-fast:#D1B583; --b-slow:#C4B3DA; --b-bond:#8FB3D1; --b-other:#9AA5AB; --b-div:#D9A9B9; --b-cash:#5B6A71;
-  --d-over:#E8C88F;
+  --paper:#282B2E;    /* 背景 */
+  --surface:#1E2123;  /* 輸入框、表格 */
+  --ink:#ECEBE8;      /* 主要文字 */
+  --muted:#B9B9B6;    /* 次要文字 */
+  --line:#454C51;     /* 分隔線 */
+  --field:#85878A;    /* 輸入框框線 */
+  --selected:#3E464C; /* 目前選取的項目 */
+  --accent:#A3B5C2;   /* 連結、主要按鈕、焦點框 */
+  --side:#32373B;     /* 工具列、數字列 */
+  --head:#3E464C;     /* 頁首、表頭 */
+  --point:#CDBE9F;    /* 標籤點綴 */
+  --on:#232527;       /* 主色與點綴色上的文字 */
+  /* 資料色 */
+  --up:#E58F85; --down:#86C29B;
+  --b-core:#A3B5C2; --b-stalwart:#9DBDB8; --b-fast:#CDBE9F; --b-slow:#BBAFC3; --b-bond:#7F99AD; --b-other:#8B9296; --b-div:#D3B5AE; --b-cash:#5A6369;
+  --d-over:#D9A88C;
 }
 /* 主要按鈕：淺藍底、深色字（同參考畫面的「播放」） */
-button.primary,button.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+button.primary,button.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--on)}
 button.primary:hover{border-color:var(--ink)}
 /* 粗線改用框線色，避免白線太搶 */
 .tiles,.scores{border-top-color:var(--field)}
 .htable th,.yt th,.ptab th{border-bottom-color:var(--field)}
 /* 表格與卡片區塊用面板色襯底，像參考畫面的歌詞表 */
 .tscroll{background:var(--surface);border:1px solid var(--field);padding:0 16px}
-.htable tbody tr:hover td{background:var(--selected)}
+.htable tbody tr:hover td{background:var(--side)}
 .htable tbody tr:hover td.name b{color:var(--ink)}
 /* 頁首與分頁列 */
 .site-hd{border-bottom-color:var(--line)}
@@ -645,20 +648,7 @@ input:hover,select:hover,textarea:hover{border-color:var(--muted)}
 select option{background:var(--surface);color:var(--ink)}
 .htable td:nth-child(2){white-space:nowrap}
 
-/* ===== 第 62 版：中性石墨灰、只用一種線、標籤不用外框 =====
-   底色去掉藍調（亮度不變，不是黑底）；淺藍只用在按鈕、連結、選中的分頁。 */
-:root{
-  --paper:#47494B;    /* 背景 */
-  --surface:#525456;  /* 輸入框、表格、次要按鈕底色 */
-  --ink:#F3F2EF;      /* 主要文字（略帶暖白，長時間閱讀較舒服） */
-  --muted:#BDBDBA;    /* 次要文字 */
-  --line:#5F6163;     /* 分隔線（全站唯一一種線） */
-  --field:#86888A;    /* 輸入框框線 */
-  --selected:#5C5E60; /* 目前選取的項目 */
-  --accent:#C3D9EE;   /* 連結、主要按鈕、焦點框 */
-  --b-cash:#5C5E60;
-}
-
+/* ===== 只用一種線、標籤不用外框 ===== */
 /* 1. 只用一種線：水平 1px 細線。拿掉左側直線、標題短線、表格外框 */
 h2{padding-top:0}
 h2::before{content:none}
@@ -673,7 +663,7 @@ h2::before{content:none}
 .status,.regime{background:var(--surface);padding:8px 16px}
 .fitem{border:0;border-left:2px solid var(--bc,var(--accent));background:var(--surface)}
 
-/* 2. 標籤：不用外框，改成文字色＋淡底色 */
+/* 2. 標籤：不用外框，改成淡底色 */
 .pill,.ex,.auto,.chips span,.cand,.src{border:0}
 .pill{background:var(--selected)!important;color:var(--ink);padding:0 8px}
 .pill.ok{background:var(--selected)!important;color:var(--accent)}
@@ -690,3 +680,16 @@ h2::before{content:none}
 .verdict p:not(.v){color:var(--muted)}
 .banner{max-width:none}
 input[type=checkbox],input[type=radio]{width:18px;height:18px;flex:none}
+
+/* 4. 色塊分區 */
+header.site-hd{background:var(--head)!important;border-bottom-color:var(--head)}
+.toolrow{background:var(--side);padding:8px 16px 0;border-bottom-color:var(--side)}
+.tabs button[aria-selected="true"]{color:var(--accent)}
+.tiles{background:var(--side);padding:0 16px;border-top-color:var(--side)}
+.htable th,.yt th,.ptab th{background:var(--head);color:var(--ink)}
+.pill.no{background:var(--point)!important;color:var(--on)}
+.tscroll{padding:0}
+.tscroll th:first-child,.tscroll td:first-child{padding-left:16px}
+.tscroll th:last-child,.tscroll td:last-child{padding-right:16px}
+.seg input:checked+label{background:var(--accent);color:var(--on)}
+button:not(.primary):not(.sm):not([role=tab]){border-color:var(--field)}
