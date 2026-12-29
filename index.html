@@ -3335,6 +3335,11 @@ $("addForm").addEventListener("submit",e=>{
   const id=idFor(code);
   if(stocks.has(id)){msg.textContent=`${code} 已經在清單裡了，可以到「個股分析」修改。`;msg.className="msg err";return}
   const status=$("addStatus").value;
+  if(status==="holding"){
+    const sh=n($("addShares").value),c=n($("addCost").value);
+    if(!(sh>0)||sh%1!==0){msg.textContent="請填股數（大於 0 的整數，1 張是 1000 股）。還沒買的話，「放在」改選觀察名單。";msg.className="msg err";$("addShares").focus();return}
+    if(!(c>0)){msg.textContent="請填平均成本（每股買進價，要大於 0）。";msg.className="msg err";$("addCost").focus();return}
+  }
   stocks.set(id,blankStock(code,{name:$("addName").value.trim(),status,shares:status==="holding"?$("addShares").value:"",cost:status==="holding"?$("addCost").value:""}));
   queueSave(id);
   ["addCode","addName","addShares","addCost"].forEach(k=>$(k).value="");$("addName").dataset.auto="";$("addName").placeholder="";
