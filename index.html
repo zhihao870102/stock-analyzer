@@ -6,6 +6,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500&display=swap">
 <link rel="icon" href="icon.svg?v=2">
+<script async src="https://zhihao870102.github.io/count.js"></script>
 <link rel="stylesheet" href="site.css?v=60">
 <link rel="stylesheet" href="stock.css?v=66">
 
@@ -1558,6 +1559,7 @@ async function fetchPrices(only){
     showFetch((M[c]||"查詢股價失敗，請稍後再試。若一直失敗，可以先手動輸入股價。")+(c?`（錯誤代碼：${esc(c)}）`:""));
     return;
   }
+  window.countUse?.("持股管理：更新股價");
   let nUp=0;const miss=[];
   stocks.forEach((d,id)=>{const c=String(d.code||"").toUpperCase();if(!codes.includes(c))return;const q=found[c];if(!q){miss.push(c);return}
     const patch={price:String(q.price),prev:q.prev===""?"":String(q.prev),priceAt:at};
