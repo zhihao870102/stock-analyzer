@@ -704,3 +704,4 @@ button:not(.primary):not(.sm):not([role=tab]){border-color:var(--field)}
 .wrap{max-width:none;margin:0}
 @media (min-width:768px){.wrap{padding:24px 24px 64px}}
 .site-hd .save+.hd-help{margin-left:0}
+@media (max-width:480px){.site-hd-in{flex-wrap:nowrap;column-gap:8px}.site-hd .save{flex:1 1 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}.site-hd .hd-help{padding:0 8px}.site-hd .hd-help+.hd-help{margin-left:-8px}}
