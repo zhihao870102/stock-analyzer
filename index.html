@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css?v=58">
-<link rel="stylesheet" href="stock.css?v=59">
+<link rel="stylesheet" href="stock.css?v=60">
 
 <header class="site-hd"><div class="site-hd-in">
   <h1 class="site-name">選股分析器</h1>
@@ -22,8 +22,8 @@
   <button type="button" role="tab" id="tabGoal" aria-selected="false" data-tip="買房頭期款與領息目標試算">目標規劃</button>
 </nav>
   <div class="btns">
-    <button id="btnTour" type="button" class="chip" data-tip="一步步介紹每個區塊在做什麼">使用教學</button>
-    <button id="btnHints" type="button" class="chip" aria-pressed="false" data-tip="展開或收起每個區塊的說明文字">說明</button>
+    <button id="btnTour" type="button" class="txt" data-tip="一步步介紹每個區塊在做什麼">使用教學</button>
+    <button id="btnHints" type="button" class="txt" aria-pressed="false" data-tip="展開或收起每個區塊的說明文字">說明</button>
     <button id="btnProfile" type="button" class="chip" data-tip="回答 4 個問題，自動設定股票比重、單檔上限、停損上限與角色配置">投資人類型：未設定</button>
     <button id="btnFetch" type="button" class="primary" data-tip="抓庫存與觀察名單的最新股價">更新股價</button>
   </div>
@@ -32,7 +32,7 @@
 <div class="banner" id="fetchMsg" hidden></div>
 <div class="profcta" id="profCta" hidden>
   <div><b>先選出你的投資人類型</b><span>回答 4 個問題，自動設定股票比重、單檔上限、每次停損的虧損上限和類型配置，不用自己填百分比。</span></div>
-  <button type="button" class="primary" id="btnProfileStart">開始，約 30 秒</button>
+  <button type="button" id="btnProfileStart">開始，約 30 秒</button>
 </div>
 
 <div class="wiz" id="wiz" hidden role="dialog" aria-modal="true" aria-labelledby="wizTitle">
