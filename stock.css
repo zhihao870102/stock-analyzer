@@ -644,3 +644,49 @@ button.primary:hover{border-color:var(--ink)}
 input:hover,select:hover,textarea:hover{border-color:var(--muted)}
 select option{background:var(--surface);color:var(--ink)}
 .htable td:nth-child(2){white-space:nowrap}
+
+/* ===== 第 62 版：中性石墨灰、只用一種線、標籤不用外框 =====
+   底色去掉藍調（亮度不變，不是黑底）；淺藍只用在按鈕、連結、選中的分頁。 */
+:root{
+  --paper:#47494B;    /* 背景 */
+  --surface:#525456;  /* 輸入框、表格、次要按鈕底色 */
+  --ink:#F3F2EF;      /* 主要文字（略帶暖白，長時間閱讀較舒服） */
+  --muted:#BDBDBA;    /* 次要文字 */
+  --line:#5F6163;     /* 分隔線（全站唯一一種線） */
+  --field:#86888A;    /* 輸入框框線 */
+  --selected:#5C5E60; /* 目前選取的項目 */
+  --accent:#C3D9EE;   /* 連結、主要按鈕、焦點框 */
+  --b-cash:#5C5E60;
+}
+
+/* 1. 只用一種線：水平 1px 細線。拿掉左側直線、標題短線、表格外框 */
+h2{padding-top:0}
+h2::before{content:none}
+.banner,.profcta,.verdict,.verdict.bad,.status,.regime,.chatlog .m,.chatlog .m.u,.msg.err,.state[data-s=error]{border-left:0;padding-left:0}
+.banner{color:var(--muted);padding:8px 0;border-bottom:1px solid var(--line)}
+.profcta{padding:16px 0;border-bottom:1px solid var(--line)}
+.tiles,.scores{border-top-color:var(--line)}
+.htable th,.yt th,.ptab th{border-bottom-color:var(--line)}
+.tscroll{border:0;padding:0 16px}
+.chatlog .m{background:var(--surface);padding:8px 16px}
+.chatlog .m.u{background:none;padding:8px 0}
+.status,.regime{background:var(--surface);padding:8px 16px}
+.fitem{border:0;border-left:2px solid var(--bc,var(--accent));background:var(--surface)}
+
+/* 2. 標籤：不用外框，改成文字色＋淡底色 */
+.pill,.ex,.auto,.chips span,.cand,.src{border:0}
+.pill{background:var(--selected)!important;color:var(--ink);padding:0 8px}
+.pill.ok{background:var(--selected)!important;color:var(--accent)}
+.pill.no{background:var(--selected)!important;color:var(--ink);font-weight:500}
+.pill.na{background:none!important;color:var(--muted);padding:0}
+.ex,.src,.auto{background:none!important;color:var(--muted);padding:0;margin-left:8px}
+.chips span,.cand{background:var(--surface)!important}
+.cand.good{background:var(--selected)!important;color:var(--ink)}
+.cand.good,.qo.sel,.opt.sel,.pcard.sel{border-color:var(--accent)}
+
+/* 3. 結論是整頁最重要的一句，用最亮的文字 */
+.verdict{padding:0}
+.verdict .v{color:var(--ink)}
+.verdict p:not(.v){color:var(--muted)}
+.banner{max-width:none}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;flex:none}
