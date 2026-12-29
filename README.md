@@ -1,4 +1,4 @@
-# 選股分析器（網頁版）
+# 持股管理（網頁版）
 
 網址：https://zhihao870102.github.io/stock-analyzer/
 

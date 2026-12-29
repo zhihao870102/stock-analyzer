@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>選股分析器</title>
+<title>持股管理</title>
 <meta name="claude:search" content="台股選股分析工具，依 Graham、Fisher、Lynch 三本書的規則管理持股、分析個股與 ETF、篩選全市場股票並做購屋與領息目標規劃。使用者輸入持股，頁面算出配置、停損停利與調整建議。淺灰紙底、細線分區的舊地圖集風格介面，類似個人投資記帳與選股器。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="stock.css?v=63">
 
 <header class="site-hd"><div class="site-hd-in">
-  <h1 class="site-name">選股分析器</h1>
+  <h1 class="site-name">持股管理</h1>
   <span class="save t-aux" id="saveState"></span>
 </div></header>
 <div class="wrap">
@@ -2186,7 +2186,7 @@ $("btnBackup").addEventListener("click",()=>{
   const m=$("backupMsg");m.hidden=false;
   if(!raw){m.className="msg err";m.textContent="還沒有資料可以備份。";return}
   const blob=new Blob([JSON.stringify({app:"stock-analyzer",v:1,at:new Date().toISOString(),data:JSON.parse(raw)})],{type:"application/json"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`選股分析器備份-${new Date().toLocaleDateString("sv")}.json`;document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`持股管理備份-${new Date().toLocaleDateString("sv")}.json`;document.body.appendChild(a);a.click();a.remove();
   m.className="msg";m.textContent="已下載備份檔。";
 });
 $("fileRestore").addEventListener("change",async e=>{
@@ -2194,7 +2194,7 @@ $("fileRestore").addEventListener("change",async e=>{
   try{const o=JSON.parse(await fl.text());const data=o&&o.app==="stock-analyzer"?o.data:o;
     if(!data||typeof data!=="object"||!("stocks" in data||"settings" in data))throw 0;
     localStorage.setItem(LOCAL_KEY,JSON.stringify(data));m.className="msg";m.textContent="已還原，頁面重新載入中…";setTimeout(()=>location.reload(),600);
-  }catch(err){m.className="msg err";m.textContent="這個檔案不是選股分析器的備份。"}
+  }catch(err){m.className="msg err";m.textContent="這個檔案不是持股管理的備份。"}
   e.target.value="";
 });
 $("btnShared").addEventListener("click",()=>{if(sharedBusy)return;sharedResult=null;maybeRefreshShared(true)});
@@ -3403,7 +3403,7 @@ document.documentElement.setAttribute("data-theme","light");
 /* ---------- 使用教學 ---------- */
 const TOUR_KEY="sa-tour-v1";
 const TOUR=[
-  {t:"歡迎使用選股分析器",x:"這個工具用 Graham（守住下檔）、Fisher（檢查公司品質）、Lynch（分類並決定進出場）三本書的規則，幫你管理台股持股。接下來用 1 分鐘看一下每個區塊。"},
+  {t:"歡迎使用持股管理",x:"這個工具用 Graham（守住下檔）、Fisher（檢查公司品質）、Lynch（分類並決定進出場）三本書的規則，幫你管理台股持股。接下來用 1 分鐘看一下每個區塊。"},
   {sel:"#tabOverview",tab:"overview",t:"持股總覽",x:"主要的頁面：總資產、庫存、角色配置、風險檢查和調整建議都在這裡。"},
   {sel:"#addCode",tab:"overview",pad:60,t:"新增股票",x:"輸入代號（例如 2330 或 0056），會自動帶出名稱和股價。放進「庫存持股」要填股數和成本；只想追蹤就放「觀察名單」。"},
   {sel:"#btnFetch",t:"更新股價",x:"一次更新所有股票的最新股價。在 Claude 裡打開時，從分享連結進來的朋友會看到前一天收盤的共用資料。"},
