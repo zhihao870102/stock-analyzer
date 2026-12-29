@@ -1304,7 +1304,7 @@ function renderOverview(){
   $("profCta").hidden=!loaded||!!settings.profile;
   if(!loaded){$("tiles").innerHTML="";$("holdWrap").innerHTML='<div class="empty"><b>正在讀取你的持股…</b></div>';return}
   $("tiles").innerHTML=[
-    ["總資產",money(T.total),"持股市值＋現金",""],
+    ["總資產",money(T.total),cashOn()?"持股市值＋現金":"只算持股，不含現金",""],
     ["持股市值",money(T.mv),`${T.hold.length} 檔`,""],
     ["未實現損益",sgnMoney(T.pnl),T.cost>0?sgnPct(T.pnlPct):"—",cls(T.pnl)],
     ["今日損益",sgnMoney(T.day),ok(T.day)?"依昨收計算":"更新股價後顯示",cls(T.day)],
