@@ -5,12 +5,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500&display=swap">
+<<<<<<< Updated upstream
 <link rel="stylesheet" href="site.css?v=58">
 <link rel="stylesheet" href="stock.css?v=64">
+=======
+<link rel="stylesheet" href="site.css?v=59">
+<link rel="stylesheet" href="stock.css?v=63">
+>>>>>>> Stashed changes
 
 <header class="site-hd"><div class="site-hd-in">
   <h1 class="site-name">持股管理</h1>
   <span class="save t-aux" id="saveState"></span>
+  <button id="btnTour" type="button" class="hd-help">教學</button>
 </div></header>
 <div class="wrap">
 <p class="t-aux intro">用 Graham 守住下檔、Fisher 檢查公司品質、Lynch 分類並決定進出場。</p>
@@ -22,7 +28,6 @@
   <button type="button" role="tab" id="tabGoal" aria-selected="false" data-tip="買房頭期款與領息目標試算">目標規劃</button>
 </nav>
   <div class="btns">
-    <button id="btnTour" type="button" class="txt" data-tip="一步步介紹每個區塊在做什麼">使用教學</button>
     <button id="btnHints" type="button" class="txt" aria-pressed="false" data-tip="展開或收起每個區塊的說明文字">說明</button>
     <button id="btnProfile" type="button" class="chip" data-tip="回答 4 個問題，自動設定股票比重、單檔上限、停損上限與角色配置">投資人類型：未設定</button>
     <button id="btnFetch" type="button" class="primary" data-tip="抓庫存與觀察名單的最新股價">更新股價</button>
@@ -3451,8 +3456,6 @@ $("tourPrev").addEventListener("click",()=>tourGo(tourI-1));
 $("tourSkip").addEventListener("click",tourEnd);
 document.addEventListener("keydown",e=>{if(!tourOn)return;if(e.key==="Escape")tourEnd();else if(e.key==="ArrowRight")$("tourNext").click();else if(e.key==="ArrowLeft"&&tourI>0)tourGo(tourI-1)});
 addEventListener("resize",()=>{if(tourOn)tourPlace()});
-// 第一次打開自動播放
-setTimeout(()=>{let done=false;try{done=localStorage.getItem(TOUR_KEY)==="1"}catch(e){}if(!done&&$("wiz").hidden)tourStart()},900);
 function setHints(on){document.body.classList.toggle("showhints",on);const b=$("btnHints");b.setAttribute("aria-pressed",on);b.textContent=on?"收起說明":"說明";try{localStorage.setItem(HINT_KEY,on?"1":"0")}catch(e){}}
 {let on=false;try{on=localStorage.getItem(HINT_KEY)==="1"}catch(e){}setHints(on)}
 $("btnHints").addEventListener("click",()=>setHints(!document.body.classList.contains("showhints")));
