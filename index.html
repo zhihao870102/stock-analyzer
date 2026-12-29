@@ -367,6 +367,107 @@ label.f{font-size:12px;letter-spacing:.03em}
 .chips span{border-radius:2px;background:none}
 .empty{padding:20px 0}
 footer{border-top:3px double var(--ink);padding-top:10px;font-family:var(--display);letter-spacing:.02em}
+
+/* ===== 第 57 版外觀：專業工具風格（中性淺灰、細分隔線、無襯線字；固定淺色） ===== */
+:root,:root[data-theme="dark"],:root[data-theme="light"]{
+  --bg:#F4F4F5; --surface:#FFFFFF; --sunk:#F7F7F8; --panel:#FFFFFF; --ink:#1C1C1E; --muted:#6E6E73; --line:#E5E5EA; --line2:#D1D1D6;
+  --accent:#2563EB; --accent-soft:#EEF2FF; --sel:#1C1C1E; --selink:#FFFFFF;
+  --up:#D92D20; --down:#15803D; --warn:#B45309; --warn-soft:#FEF3C7;
+  --display:var(--body); --num:var(--body); --r:8px; color-scheme:light;
+  --b-core:#2563EB; --b-div:#DB2777; --b-stalwart:#0D9488; --b-fast:#D97706; --b-slow:#7C3AED; --b-other:#A1A1AA; --b-bond:#0EA5E9; --b-cash:#E5E5EA;
+  --bar:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#F4F4F5; --surface:#FFFFFF; --sunk:#F7F7F8; --panel:#FFFFFF; --ink:#1C1C1E; --muted:#6E6E73; --line:#E5E5EA; --line2:#D1D1D6;
+  --accent:#2563EB; --accent-soft:#EEF2FF; --sel:#1C1C1E; --selink:#FFFFFF;
+  --up:#D92D20; --down:#15803D; --warn:#B45309; --warn-soft:#FEF3C7; color-scheme:light;
+  --b-core:#2563EB; --b-div:#DB2777; --b-stalwart:#0D9488; --b-fast:#D97706; --b-slow:#7C3AED; --b-other:#A1A1AA; --b-bond:#0EA5E9; --b-cash:#E5E5EA;
+  --bar:#FFFFFF;}}
+body{font-variant-numeric:tabular-nums;font-family:"Noto Sans TC",-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:13.5px;line-height:1.55;letter-spacing:0}
+.wrap{max-width:1280px;padding-block:0 56px}
+/* 上方工具列 */
+header{position:sticky;top:0;z-index:20;background:var(--bar);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 14px;padding:8px max(16px,env(safe-area-inset-left,0px));align-items:center;gap:8px 16px}
+header>div:first-child{display:flex;align-items:baseline;gap:12px;min-width:0}
+h1{font-family:inherit;font-size:16px;font-weight:600;letter-spacing:0;display:flex;align-items:center;gap:8px}
+h1::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink);flex:none}
+.sub{font-family:inherit;font-size:12px;letter-spacing:0;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){.sub{display:none}}
+/* 分頁：分段切換 */
+.tabs{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:3px;gap:2px;display:inline-flex;margin-bottom:14px}
+.tabs button{font-family:inherit;letter-spacing:0;border:0;border-radius:6px;padding:6px 14px;font-size:13px;color:var(--muted);font-weight:500}
+.tabs button:hover{color:var(--ink);background:var(--sunk)}
+.tabs button[aria-selected="true"]{background:var(--sel);color:var(--selink);border:0}
+/* 區塊：面板 */
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stack{gap:14px} .col{gap:14px} .grid,.grid2{gap:14px}
+h2{font-family:inherit;font-size:13px;font-weight:600;letter-spacing:0;margin:0 0 10px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.src{font-family:inherit;font-size:10px;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line2);border-radius:4px;padding:0 4px;margin-left:4px}
+.subhead{font-family:inherit;letter-spacing:0;font-size:12px;font-weight:600;color:var(--muted);text-transform:none}
+.hint{border-left:2px solid var(--line2)}
+/* 數字磚 */
+.tiles{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:14px;overflow:hidden}
+.tile{border-left:1px solid var(--line);padding:10px 14px}
+.tile:first-child{padding-left:14px}
+.tile small{letter-spacing:0;font-size:11.5px}
+.tile b{font-size:19px;font-weight:600}
+/* 表格 */
+.htable th{border-bottom:1px solid var(--line2);letter-spacing:0;font-size:11.5px}
+.htable tbody tr:hover td{background:var(--sunk)}
+.yt th{border-bottom:1px solid var(--line2)}
+/* 按鈕 */
+button{border-radius:7px;padding:5px 12px;font-size:12.5px;background:var(--surface);border:1px solid var(--line2);color:var(--ink);transition:background .12s,border-color .12s}
+button:hover{border-color:var(--muted);color:var(--ink);background:var(--sunk)}
+button.sm{padding:3px 9px;font-size:12px;border-radius:6px}
+button.primary{background:var(--sel);border-color:var(--sel);color:var(--selink);font-weight:500}
+button.primary:hover{background:var(--sel);color:var(--selink);opacity:.88}
+button.chip{border-radius:7px;background:var(--surface);border-color:var(--line2);color:var(--ink)}
+button.chip[aria-pressed="true"]{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+.btnlike{border-radius:6px;border-color:var(--line2)}
+/* 輸入框：有框 */
+input,select{border:1px solid var(--line2);border-radius:6px;background:var(--sunk);padding:6px 8px;font-size:13.5px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+input[type=checkbox],input[type=radio]{border:0;box-shadow:none}
+textarea{border:1px solid var(--line2);border-radius:6px;background:var(--sunk)}
+label.f{letter-spacing:0;font-size:12px}
+/* 標籤與其他元件 */
+.pill{border-radius:4px;border:0;padding:1px 6px;font-size:11px}
+.pill.ok{background:var(--accent-soft)!important;color:var(--accent)} .pill.no{background:color-mix(in srgb,var(--up) 14%,transparent)!important;color:var(--up)} .pill.na{background:var(--sunk)!important;color:var(--muted)}
+.banner{border-radius:8px;border:1px solid var(--line);border-left:3px solid var(--warn);background:var(--panel);padding:8px 12px}
+.profcta{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 16px;margin-bottom:14px}
+.verdict{border-radius:8px;background:var(--sunk);border:0;border-left:3px solid var(--accent);padding:10px 14px}
+.verdict.bad{border-left-color:var(--up)}
+.verdict .v{font-family:inherit;font-size:18px;font-weight:600;letter-spacing:0}
+.score{border-radius:8px;background:var(--sunk);border:0;padding:8px 10px}
+.status{border-radius:6px;background:var(--sunk);border:0}
+.cand{border-radius:7px}
+.seg,.subtabs{border-radius:7px;border-color:var(--line2)}
+.subtabs button[aria-pressed="true"],.seg input:checked+label{background:var(--sel);color:var(--selink)}
+.qo,.opt,.pcard{border-radius:8px}
+.opt .ic{border-radius:8px}
+.wizbox{border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.wizbox h3,.pcard b,.techsum b,.rep .top b,.regime b,.opt .ic{font-family:inherit}
+.regime{border-radius:8px;background:var(--sunk);border:0}
+.chips span{border-radius:5px}
+footer{border-top:1px solid var(--line);font-family:inherit;letter-spacing:0;padding-top:10px}
+.chatlog .m{border-left-color:var(--line2);background:var(--sunk);border-radius:0 8px 8px 0}
+/* 滑過提示 */
+#tip{position:fixed;z-index:60;pointer-events:none;background:#1C1C1E;color:#FFFFFF;font-size:12px;line-height:1.45;padding:5px 8px;border-radius:6px;max-width:280px;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}
+#tip kbd{font-family:inherit;opacity:.65;margin-left:6px}
+/* 使用教學 */
+#tour{position:fixed;inset:0;z-index:70;pointer-events:none}
+#tour[hidden]{display:none!important}
+#tourHole{position:fixed;border-radius:10px;box-shadow:0 0 0 9999px rgba(28,28,30,.45);transition:all .22s ease;pointer-events:none}
+#tourCard{position:fixed;width:min(340px,calc(100vw - 24px));background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:14px 16px 12px;box-shadow:0 12px 36px rgba(0,0,0,.16);pointer-events:auto;transition:top .22s ease,left .22s ease}
+#tourCard small{color:var(--muted);font-size:11.5px}
+#tourCard h3{font-size:15px;font-weight:600;margin:2px 0 6px}
+#tourCard p{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink)}
+#tourCard .tb{display:flex;align-items:center;gap:6px}
+#tourCard .tb .sp{flex:1}
+#tourDots{display:flex;gap:4px}
+#tourDots i{width:6px;height:6px;border-radius:50%;background:var(--line2)}
+#tourDots i.on{background:var(--ink)}
+@media (prefers-reduced-motion:reduce){#tourHole,#tourCard{transition:none}}
 </style>
 
 <div class="wrap">
@@ -377,9 +478,10 @@ footer{border-top:3px double var(--ink);padding-top:10px;font-family:var(--displ
   </div>
   <div class="btns">
     <span class="save" id="saveState"></span>
-    <button id="btnHints" type="button" class="chip" aria-pressed="false">說明</button>
-    <button id="btnProfile" type="button" class="chip">投資人類型：未設定</button>
-    <button id="btnFetch" type="button" class="primary">更新股價</button>
+    <button id="btnTour" type="button" class="chip" data-tip="一步步介紹每個區塊在做什麼">使用教學</button>
+    <button id="btnHints" type="button" class="chip" aria-pressed="false" data-tip="展開或收起每個區塊的說明文字">說明</button>
+    <button id="btnProfile" type="button" class="chip" data-tip="回答 4 個問題，自動設定股票比重、單檔上限、停損上限與角色配置">投資人類型：未設定</button>
+    <button id="btnFetch" type="button" class="primary" data-tip="抓庫存與觀察名單的最新股價">更新股價</button>
   </div>
 </header>
 <div class="banner" id="banner" hidden></div>
@@ -393,11 +495,17 @@ footer{border-top:3px double var(--ink);padding-top:10px;font-family:var(--displ
   <div class="wizbox" id="wizBox"></div>
 </div>
 
+<div id="tip" role="tooltip"></div>
+<div id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+  <div id="tourHole"></div>
+  <div id="tourCard"><small id="tourStep"></small><h3 id="tourTitle"></h3><p id="tourText"></p>
+    <div class="tb"><div id="tourDots"></div><span class="sp"></span><button type="button" class="sm" id="tourSkip">略過</button><button type="button" class="sm" id="tourPrev">上一步</button><button type="button" class="sm primary" id="tourNext">下一步</button></div></div>
+</div>
 <nav class="tabs" role="tablist">
-  <button type="button" role="tab" id="tabOverview" aria-selected="true">持股總覽</button>
-  <button type="button" role="tab" id="tabAnalyze" aria-selected="false">個股分析與比較</button>
-  <button type="button" role="tab" id="tabScreen" aria-selected="false">找股票與 ETF</button>
-  <button type="button" role="tab" id="tabGoal" aria-selected="false">目標規劃</button>
+  <button type="button" role="tab" id="tabOverview" aria-selected="true" data-tip="庫存、角色配置、風險檢查與調整建議">持股總覽</button>
+  <button type="button" role="tab" id="tabAnalyze" aria-selected="false" data-tip="用三本書的規則檢查一檔股票或 ETF，或並排比較">個股分析與比較</button>
+  <button type="button" role="tab" id="tabScreen" aria-selected="false" data-tip="用全市場本益比、殖利率等條件篩選">找股票與 ETF</button>
+  <button type="button" role="tab" id="tabGoal" aria-selected="false" data-tip="買房頭期款與領息目標試算">目標規劃</button>
 </nav>
 
 <!-- ===== 持股總覽 ===== -->
@@ -3739,6 +3847,64 @@ function loadSample(){
 
 // 說明文字：預設收起，按右上角「說明」展開；開或關記在這個瀏覽器
 const HINT_KEY="stock-analyzer-hints";
+
+/* ---------- 固定淺色 ---------- */
+document.documentElement.setAttribute("data-theme","light");
+/* ---------- 滑過提示（data-tip） ---------- */
+{const tip=$("tip");let cur=null,tm=0;
+  const show=el=>{tip.textContent=el.dataset.tip;tip.classList.add("on");const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+    let x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;tip.style.left=x+"px";tip.style.top=y+"px"};
+  document.addEventListener("pointerover",e=>{const el=e.target.closest&&e.target.closest("[data-tip]");if(el===cur)return;cur=el;clearTimeout(tm);tip.classList.remove("on");if(el&&e.pointerType!=="touch")tm=setTimeout(()=>show(el),350)});
+  document.addEventListener("scroll",()=>{tip.classList.remove("on")},{passive:true});}
+/* ---------- 使用教學 ---------- */
+const TOUR_KEY="sa-tour-v1";
+const TOUR=[
+  {t:"歡迎使用選股分析器",x:"這個工具用 Graham（守住下檔）、Fisher（檢查公司品質）、Lynch（分類並決定進出場）三本書的規則，幫你管理台股持股。接下來用 1 分鐘看一下每個區塊。"},
+  {sel:"#tabOverview",tab:"overview",t:"持股總覽",x:"主要的頁面：總資產、庫存、角色配置、風險檢查和調整建議都在這裡。"},
+  {sel:"#addCode",tab:"overview",pad:60,t:"新增股票",x:"輸入代號（例如 2330 或 0056），會自動帶出名稱和股價。放進「庫存持股」要填股數和成本；只想追蹤就放「觀察名單」。"},
+  {sel:"#btnFetch",t:"更新股價",x:"一次更新所有股票的最新股價。在 Claude 裡打開時，從分享連結進來的朋友會看到前一天收盤的共用資料。"},
+  {sel:"#btnProfile",t:"投資人類型",x:"回答 4 個問題，自動設定股票比重、單檔上限、停損上限和角色配置的目標比例，之後所有建議都會依這個設定。"},
+  {sel:"#allocBars",tab:"overview",pad:50,t:"角色配置",x:"每檔持股依角色拆成核心、成長衛星、收息、防守、戰術。ETF 會用成分股「穿透」計算比例，例如高股息 ETF 實際上可能偏成長。黑色刻度是建議比重。"},
+  {sel:"#riskList",tab:"overview",pad:40,t:"風險檢查",x:"檢查單檔太集中、同一家公司透過好幾檔 ETF 重複出現、產業集中、配息其實多半不是股息等問題。"},
+  {sel:"#adviceList",tab:"overview",pad:40,t:"調整建議與配置想法",x:"依你的投資人類型列出該加碼、減碼或停損的部位。下方可以寫下你為什麼想這樣配置，請 Claude 對照數字回應（Claude 版才有）。"},
+  {sel:"#tabAnalyze",t:"個股分析與比較",x:"用三本書的規則檢查一檔股票或 ETF：Lynch 分類、Graham 安全邊際、Fisher 品質、財報與技術面；也可以把幾檔並排比較。"},
+  {sel:"#tabScreen",t:"找股票與 ETF",x:"用全市場的本益比、殖利率、淨值比等條件篩選，或依 Lynch 類型找候選股；也可以組自己的 ETF 組合。"},
+  {sel:"#tabGoal",t:"目標規劃",x:"試算幾年後買房的頭期款、房貸月付，以及領息目標。房貸利率、稅費、殖利率留空會自動帶入。"},
+  {sel:"#btnTour",t:"隨時重看",x:"之後想再看一次，按這裡。每個按鈕滑過去也會有簡短說明；「說明」會展開每個區塊的詳細文字。"}
+];
+let tourI=0,tourOn=false;
+function tourPlace(){
+  const st=TOUR[tourI],hole=$("tourHole"),card=$("tourCard");
+  $("tourStep").textContent=`${tourI+1} / ${TOUR.length}`;$("tourTitle").textContent=st.t;$("tourText").textContent=st.x;
+  $("tourDots").innerHTML=TOUR.map((_,i)=>`<i class="${i===tourI?"on":""}"></i>`).join("");
+  $("tourPrev").hidden=tourI===0;$("tourNext").textContent=tourI===TOUR.length-1?"開始使用":"下一步";
+  const el=st.sel&&$(st.sel.slice(1));
+  let box=null;
+  if(el&&el.offsetParent!==null){const target=st.pad?(el.closest("section")||el):el;const r=target.getBoundingClientRect();
+    if(r.top<70||(r.bottom>innerHeight-20&&r.height<innerHeight-120)){target.scrollIntoView({block:"center",behavior:"instant"});requestAnimationFrame(tourPlace);return}
+    if(r.top<70||r.bottom>innerHeight-20){window.scrollBy({top:r.top-80,behavior:"instant"});requestAnimationFrame(tourPlace);return}
+    const p=6;box={x:r.left-p,y:r.top-p,w:r.width+p*2,h:Math.min(r.height+p*2,innerHeight-r.top)}}
+  if(box){Object.assign(hole.style,{left:box.x+"px",top:box.y+"px",width:box.w+"px",height:box.h+"px"})}
+  else Object.assign(hole.style,{left:innerWidth/2+"px",top:innerHeight/2+"px",width:"0px",height:"0px"});
+  const cw=card.offsetWidth,ch=card.offsetHeight;let x,y;
+  if(!box){x=(innerWidth-cw)/2;y=(innerHeight-ch)/2}
+  else{x=Math.min(Math.max(12,box.x),innerWidth-cw-12);y=box.y+box.h+12;if(y+ch>innerHeight-12)y=box.y-ch-12;if(y<12)y=Math.min(innerHeight-ch-12,box.y+12)}
+  card.style.left=x+"px";card.style.top=y+"px";
+}
+function tourGo(i){
+  tourI=Math.max(0,Math.min(TOUR.length-1,i));const st=TOUR[tourI];
+  if(st.tab&&typeof tab!=="undefined"&&tab!==st.tab){setTab(st.tab);setTimeout(tourPlace,60)}else tourPlace();
+}
+function tourStart(){tourOn=true;$("tour").hidden=false;$("tip").classList.remove("on");tourGo(0);$("tourNext").focus()}
+function tourEnd(){tourOn=false;$("tour").hidden=true;try{localStorage.setItem(TOUR_KEY,"1")}catch(e){}}
+$("btnTour").addEventListener("click",tourStart);
+$("tourNext").addEventListener("click",()=>tourI===TOUR.length-1?tourEnd():tourGo(tourI+1));
+$("tourPrev").addEventListener("click",()=>tourGo(tourI-1));
+$("tourSkip").addEventListener("click",tourEnd);
+document.addEventListener("keydown",e=>{if(!tourOn)return;if(e.key==="Escape")tourEnd();else if(e.key==="ArrowRight")$("tourNext").click();else if(e.key==="ArrowLeft"&&tourI>0)tourGo(tourI-1)});
+addEventListener("resize",()=>{if(tourOn)tourPlace()});
+// 第一次打開自動播放
+setTimeout(()=>{let done=false;try{done=localStorage.getItem(TOUR_KEY)==="1"}catch(e){}if(!done&&$("wiz").hidden)tourStart()},900);
 function setHints(on){document.body.classList.toggle("showhints",on);const b=$("btnHints");b.setAttribute("aria-pressed",on);b.textContent=on?"收起說明":"說明";try{localStorage.setItem(HINT_KEY,on?"1":"0")}catch(e){}}
 {let on=false;try{on=localStorage.getItem(HINT_KEY)==="1"}catch(e){}setHints(on)}
 $("btnHints").addEventListener("click",()=>setHints(!document.body.classList.contains("showhints")));
