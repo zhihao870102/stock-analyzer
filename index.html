@@ -14,6 +14,20 @@
 </div></header>
 <div class="wrap">
 <p class="t-aux intro">用 Graham 守住下檔、Fisher 檢查公司品質、Lynch 分類並決定進出場。</p>
+<div class="toolrow">
+<nav class="tabs" role="tablist">
+  <button type="button" role="tab" id="tabOverview" aria-selected="true" data-tip="庫存、角色配置、風險檢查與調整建議">持股總覽</button>
+  <button type="button" role="tab" id="tabAnalyze" aria-selected="false" data-tip="用三本書的規則檢查一檔股票或 ETF，或並排比較">個股分析與比較</button>
+  <button type="button" role="tab" id="tabScreen" aria-selected="false" data-tip="用全市場本益比、殖利率等條件篩選">找股票與 ETF</button>
+  <button type="button" role="tab" id="tabGoal" aria-selected="false" data-tip="買房頭期款與領息目標試算">目標規劃</button>
+</nav>
+  <div class="btns">
+    <button id="btnTour" type="button" class="chip" data-tip="一步步介紹每個區塊在做什麼">使用教學</button>
+    <button id="btnHints" type="button" class="chip" aria-pressed="false" data-tip="展開或收起每個區塊的說明文字">說明</button>
+    <button id="btnProfile" type="button" class="chip" data-tip="回答 4 個問題，自動設定股票比重、單檔上限、停損上限與角色配置">投資人類型：未設定</button>
+    <button id="btnFetch" type="button" class="primary" data-tip="抓庫存與觀察名單的最新股價">更新股價</button>
+  </div>
+</div>
 <div class="banner" id="banner" hidden></div>
 <div class="banner" id="fetchMsg" hidden></div>
 <div class="profcta" id="profCta" hidden>
@@ -31,20 +45,7 @@
   <div id="tourCard"><small id="tourStep"></small><h3 id="tourTitle"></h3><p id="tourText"></p>
     <div class="tb"><div id="tourDots"></div><span class="sp"></span><button type="button" class="sm" id="tourSkip">略過</button><button type="button" class="sm" id="tourPrev">上一步</button><button type="button" class="sm primary" id="tourNext">下一步</button></div></div>
 </div>
-<div class="toolrow">
-<nav class="tabs" role="tablist">
-  <button type="button" role="tab" id="tabOverview" aria-selected="true" data-tip="庫存、角色配置、風險檢查與調整建議">持股總覽</button>
-  <button type="button" role="tab" id="tabAnalyze" aria-selected="false" data-tip="用三本書的規則檢查一檔股票或 ETF，或並排比較">個股分析與比較</button>
-  <button type="button" role="tab" id="tabScreen" aria-selected="false" data-tip="用全市場本益比、殖利率等條件篩選">找股票與 ETF</button>
-  <button type="button" role="tab" id="tabGoal" aria-selected="false" data-tip="買房頭期款與領息目標試算">目標規劃</button>
-</nav>
-  <div class="btns">
-    <button id="btnTour" type="button" class="chip" data-tip="一步步介紹每個區塊在做什麼">使用教學</button>
-    <button id="btnHints" type="button" class="chip" aria-pressed="false" data-tip="展開或收起每個區塊的說明文字">說明</button>
-    <button id="btnProfile" type="button" class="chip" data-tip="回答 4 個問題，自動設定股票比重、單檔上限、停損上限與角色配置">投資人類型：未設定</button>
-    <button id="btnFetch" type="button" class="primary" data-tip="抓庫存與觀察名單的最新股價">更新股價</button>
-  </div>
-</div>
+
 
 <!-- ===== 持股總覽 ===== -->
 <div id="viewOverview">
@@ -1106,7 +1107,7 @@ function evalPlan(T,rows){
   }
   PLAN_DCA.forEach(k=>{if(mo[k]>0&&!(k in w))add(null,`定期定額買${BUCKETS[k]}，但目前的人生階段沒有${BUCKETS[k]}的目標；要放債券的話，可以把人生階段改成「存錢買房」（快買房時）或「退休領息」。`);
     else if(mo[k]>0&&FN[k]>tgt[k]+0.05)add(null,`${BUCKETS[k]}到 ${N} 個月後會占 ${pct(FN[k],0)}（目標 ${pct(tgt[k],0)}），定期定額可以少買一點，改投不足的類型。`)});
-  if(toCash>0)add(null,`賣出後有約 ${money(toCash)} 留成現金，不會改善配置；如果是準備買房或備用金，記得在上方「現金與設定」把現金算進配置。`);
+  if(toCash>0)add(null,`賣出後有約 ${money(toCash)} 留成現金，不會改善配置；如果是準備買房或備用金，記得在下方「現金與設定」把現金算進配置。`);
   const small=PLAN_DCA.filter(k=>mo[k]>0&&mo[k]*fee<20);
   if(small.length)add(null,`${small.map(k=>BUCKETS[k]).join("、")}每月不到 ${money(Math.ceil(20/fee/1000)*1000)}，一般下單有 20 元最低手續費（約占 ${pct(20/Math.min(...small.map(k=>mo[k])),1)}）；用券商的定期定額（多數每筆 1 元）比較划算。`);
   const tot=K.reduce((s,k)=>s+(after[k]||0),0)||1;
@@ -1304,7 +1305,7 @@ function renderOverview(){
     ["持股市值",money(T.mv),`${T.hold.length} 檔`,""],
     ["未實現損益",sgnMoney(T.pnl),T.cost>0?sgnPct(T.pnlPct):"—",cls(T.pnl)],
     ["今日損益",sgnMoney(T.day),ok(T.day)?"依昨收計算":"更新股價後顯示",cls(T.day)],
-    cashOn()?["現金",money(T.cash),"已算進配置；在上方「現金與設定」修改",""]:n(settings.cash)>0?["現金",money(n(settings.cash)),"還沒算進配置；在上方「現金與設定」勾選",""]:["現金","未填","在上方「現金與設定」填寫",""],
+    cashOn()?["現金",money(T.cash),"已算進配置；在下方「現金與設定」修改",""]:n(settings.cash)>0?["現金",money(n(settings.cash)),"還沒算進配置；在下方「現金與設定」勾選",""]:["現金","未填","在下方「現金與設定」填寫",""],
     T.cash>0?["股票比重",pct(T.stockRatio,0),`${PF().name||"Graham"} 建議 ${srTxt()}`,""]:["股票比重","只看持股","不管現金，不檢查股票比重",""]
   ].map(([l,v,s,c])=>`<div class="tile"><small>${l}</small><b class="${c}">${v}</b><span class="${l==="未實現損益"?c:""}">${s}</span></div>`).join("");
 
@@ -1343,7 +1344,7 @@ function renderOverview(){
   if(rows.length){
     const sr=T.stockRatio;
     if(T.cash>0)add(ok(sr)?(sr>=PF().srMin&&sr<=PF().srMax):null,`股票占總資產 ${pct(sr,0)}。${PF().name?PF().name+"建議":"Graham 建議"}維持在 ${srTxt()}${T.bond>0?"（債券 ETF 算在債券那一邊）":""}。`);
-    else add(null,"只看持股：不管現金、不檢查股票比重；部位上限與類型配置都以持股市值計算。要把現金算進來，到上方「現金與設定」勾選。");
+    else add(null,"只看持股：不管現金、不檢查股票比重；部位上限與類型配置都以持股市值計算。要把現金算進來，到下方「現金與設定」勾選。");
     const nInd=rows.filter(r=>!r.a.etf).length,hasEtf=rows.some(r=>r.a.cat==="etf_core"),coreSt=rows.filter(r=>r.a.core);
     // 核心裡個股占多少：全部放個股時，類型配置看起來到位，風險卻集中在少數公司
     const stIn=rows.filter(r=>mixOf(r.a).stalwart>0),stW=r=>r.mv*mixOf(r.a).stalwart,stMv=stIn.reduce((s,r)=>s+stW(r),0),stStock=stIn.filter(r=>!r.a.etf),stStockMv=stStock.reduce((s,r)=>s+stW(r),0);
@@ -3424,8 +3425,9 @@ function tourPlace(){
   const el=st.sel&&$(st.sel.slice(1));
   let box=null;
   if(el&&el.offsetParent!==null){const target=st.pad?(el.closest("section")||el):el;const r=target.getBoundingClientRect();
-    if(r.top<70||(r.bottom>innerHeight-20&&r.height<innerHeight-120)){target.scrollIntoView({block:"center",behavior:"instant"});requestAnimationFrame(tourPlace);return}
-    if(r.top<70||r.bottom>innerHeight-20){window.scrollBy({top:r.top-80,behavior:"instant"});requestAnimationFrame(tourPlace);return}
+    const tb=(document.querySelector(".toolrow")||{getBoundingClientRect:()=>({bottom:0})}).getBoundingClientRect().bottom;const tbs=getComputedStyle(document.querySelector(".toolrow")).position==="sticky"?tb:0;
+    if(r.top<tbs+16||(r.bottom>innerHeight-20&&r.height<innerHeight-120-tbs)){target.scrollIntoView({block:"center",behavior:"instant"});requestAnimationFrame(tourPlace);return}
+    if(r.top<tbs+16||r.bottom>innerHeight-20){window.scrollBy({top:r.top-tbs-24,behavior:"instant"});requestAnimationFrame(tourPlace);return}
     const p=8;box={x:r.left-p,y:r.top-p,w:r.width+p*2,h:Math.min(r.height+p*2,innerHeight-r.top)}}
   hole.style.borderWidth=box?"":"0";if(box){Object.assign(hole.style,{left:box.x+"px",top:box.y+"px",width:box.w+"px",height:box.h+"px"})}
   else Object.assign(hole.style,{left:innerWidth/2+"px",top:innerHeight/2+"px",width:"0px",height:"0px"});

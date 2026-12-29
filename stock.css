@@ -488,3 +488,38 @@ header.site-hd{display:block;margin:0;padding:0;position:static;background:none;
 #viewOverview .stack>section:first-child{border-top:0;padding-top:0}
 #fetchMsg.state+.profcta,#fetchMsg.state+#profCta{border-top:0}
 .opt b{color:var(--ink);font-weight:500}
+
+/* ===== 第 59 版微調：資料工具的密度（仍只用 8／16／24／40 間距） ===== */
+.intro{margin:0 0 8px}
+/* 分頁與工具按鈕固定在上方，捲動長頁面時隨時可用 */
+@media (min-width:900px){
+  .toolrow{position:sticky;top:0;z-index:20;background:var(--paper);margin:0 0 24px;padding-top:8px}
+  html{scroll-padding-top:72px}
+}
+/* 投資人類型提示改成一列 */
+.profcta{padding:8px 0;margin:0 0 16px;gap:8px 24px}
+.profcta b{display:inline;margin-right:16px}
+/* 區塊：標題上方留白縮小，內容緊接標題 */
+section{padding:16px 0 24px}
+h2{margin:0 0 8px}
+.stack{gap:8px}
+.grid,.grid2{gap:40px;row-gap:8px}
+/* 空的訊息列不佔高度 */
+.msg:empty,.msg[hidden]{display:none}
+#addForm{margin-top:8px}
+/* 數字列：數字靠右對齊的感覺交給表格，這裡保持靠左但壓低高度 */
+.tile{padding:8px 16px}
+.tile:first-child{padding-left:0}
+.tile b{margin-top:0}
+.tiles{margin:0 0 8px}
+/* 表格數字欄：統一靠右、等寬數字 */
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+/* 個股分析：結果欄的小標與表格更緊湊 */
+.block{margin-top:16px}
+.pickrow{gap:8px 16px;margin-bottom:16px}
+.subtabs{margin-bottom:16px}
+/* 尚無資料：和狀態列同一種寫法 */
+.empty{padding:8px 0 16px}
+@media (max-width:640px){.profcta b{display:block;margin:0}}
+.banner{margin:0 0 8px}
+#fetchMsg.state{padding:8px 0;margin:0 0 8px}
