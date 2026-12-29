@@ -432,7 +432,7 @@
   </div>
 </div>
 
-<footer>本工具依照《智慧型股票投資人》、《非常潛力股》、《彼得林區選股戰略》的原則計算，只供學習與參考，不構成投資建議。股價來自臺灣證券交易所基本市況報導網站，盤中約有數秒延遲，以券商報價為準。持股資料存在你的帳號下，只有你自己看得到。交易成本以手續費 0.1425%（雙邊）、證交稅 0.3% 計算，ETF 的證交稅是 0.1%。個股分析第 5～7 區（財報品質、技術面、綜合報告）的分析架構參考開源專案 tradermonty/claude-trading-skills 的 us-stock-analysis，改用台股財報科目與 FinMind 資料。</footer>
+<footer>本工具依照《智慧型股票投資人》、《非常潛力股》、《彼得林區選股戰略》的原則計算，只供學習與參考，不構成投資建議。股價來自臺灣證券交易所基本市況報導網站，盤中約有數秒延遲，以券商報價為準。<span id="storeNote">持股資料存在你的帳號下，只有你自己看得到。</span>交易成本以手續費 0.1425%（雙邊）、證交稅 0.3% 計算，ETF 的證交稅是 0.1%。個股分析第 5～7 區（財報品質、技術面、綜合報告）的分析架構參考開源專案 tradermonty/claude-trading-skills 的 us-stock-analysis，改用台股財報科目與 FinMind 資料。</footer>
 </div>
 
 <script>
@@ -603,6 +603,7 @@ function localSnapshot(){const o={settings,stocks:Object.fromEntries(stocks)};tr
 function useLocal(reason){
   mode="local";
   $("banner").textContent=reason;$("banner").hidden=false;
+  $("storeNote").textContent="持股資料只存在這個瀏覽器；查股價時只會送出股票代號。";
   let o=null;try{o=JSON.parse(localStorage.getItem(LOCAL_KEY))}catch(e){}
   writeDoc=async()=>localSnapshot();removeDoc=async()=>localSnapshot();
   const list=[];if(o){if(o.settings)list.push({id:"settings",body:o.settings});Object.entries(o.stocks||{}).forEach(([id,b])=>list.push({id,body:b}))}
