@@ -590,7 +590,8 @@ h2::before{content:"";position:absolute;left:0;top:0;width:24px;border-top:2px s
 input:hover,select:hover,textarea:hover{border-color:var(--ink)}
 
 @media (max-width:640px){
-  .tabs button{margin-right:16px}
+  .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tabs button{margin-right:0;padding:0;text-align:left}
   .tile{padding:16px 0}
   .tile:nth-child(even){padding-left:16px}
   .tile b{font-size:21px}
