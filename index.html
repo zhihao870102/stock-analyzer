@@ -2772,7 +2772,7 @@ function renderGoal(){
   GOAL_KEYS.forEach(k=>{const el=$("g_"+k);if(document.activeElement!==el)el.value=g[k]??""});
   const v=goalVals(),T=totals();
   $("g_current").placeholder=`留空＝用庫存市值（${(Math.round(T.mv/1e3)/10).toLocaleString("zh-TW")} 萬）`;
-  $("g_monthly").placeholder=`留空＝月薪 30%（${(Math.round((v.salary||0)*0.3/1000)*1000).toLocaleString("zh-TW")}）`;
+  $("g_monthly").placeholder=n(settings.monthly)>0?`留空＝${n(settings.monthly).toLocaleString("zh-TW")}（每月投入計畫）`:`留空＝月薪 30%（${(Math.round((v.salary||0)*0.3/1000)*1000).toLocaleString("zh-TW")}）`;
   $("g_rate").placeholder=`留空＝${MORT_REF.rate}（${MORT_REF.when}）`;
   $("g_extra").placeholder=`留空＝${EXTRA_AUTO.tax+EXTRA_AUTO.reno}（稅費約 ${EXTRA_AUTO.tax}＋裝潢家具約 ${EXTRA_AUTO.reno}）`;
   {const iy=incomeYieldAuto();$("g_yield").placeholder=iy?`留空＝${iy.y}（你的收息持股）`:"留空＝4";
