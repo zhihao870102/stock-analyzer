@@ -1846,7 +1846,7 @@ function renderTech(d,a){
   $("btnTech").textContent="重新抓股價";
   const t=techCalc(t0),S=techSignals(t),sc=S.reduce((x,y)=>x+y.st,0),ov=sc>=2?"偏多":sc<=-2?"偏空":"中性";
   const pl=st=>st>0?'<span class="pill ok">偏多</span>':st<0?'<span class="pill no">偏空</span>':'<span class="pill na">中性</span>';
-  const lv=[["支撐：近 60 日最低收盤",t.lo60],["支撐：季線",t.m60],["壓力：近 60 日最高收盤",t.hi60]];
+  const lv=[["支撐：近 60 日最低收盤",t.lo60],[`${t.c>=t.m60?"支撐":"壓力"}：季線`,t.m60],["壓力：近 60 日最高收盤",t.hi60]];
   if(ok(t.atr))lv.push([`波動停損參考：收盤 − 2 × ATR（ATR ${f(t.atr,2)}）`,t.c-2*t.atr]);
   if(a&&a.sl>0&&ok(a.stop))lv.push([`${a.C.name}的停損線（−${(a.sl*100).toFixed(0)}%）`,a.stop]);
   w.innerHTML=`<div class="techsum"><b>技術面${ov}</b><span class="tw">${S.filter(x=>x.st>0).length} 個偏多、${S.filter(x=>x.st<0).length} 個偏空訊號｜${esc(t0.at||"")} 抓取</span></div>${techChart(t)}
