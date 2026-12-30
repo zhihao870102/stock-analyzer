@@ -376,7 +376,7 @@ button.cand{min-height:44px;padding:0 16px}
 .banner{background:none;border:0;border-left:2px solid var(--ink);border-radius:0;padding:8px 16px;margin:0 0 16px;font-size:15px}
 #fetchMsg.state{margin:0 0 16px}
 .state>span{flex:1 1 auto}
-.msg{font-size:15px;margin-top:8px}
+.msg{font-size:15px;margin-top:8px;overflow-wrap:anywhere}
 .msg.err{color:var(--ink);border-left:2px solid var(--ink);padding-left:16px}
 .warnc{color:var(--ink);font-weight:500}
 .copied{color:var(--accent)}

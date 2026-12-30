@@ -2487,7 +2487,7 @@ async function loadMarket(){
   return {list,errs,partial:!!((tw&&tw.partial)||(tp&&tp.partial)),date:d.length===8?`${d.slice(0,4)}/${d.slice(4,6)}/${d.slice(6)}`:(t0&&t0.date)||""};
 }
 // 把每個來源的失敗原因寫成看得懂的一行
-function errLines(errs){return (errs||[]).map(e=>`${esc(e.site||"")}：${e.step?esc(e.step)+"失敗，":""}錯誤代碼 ${esc(e.code||"unknown")}${e.message?`（${esc(String(e.message).slice(0,120))}）`:""}`).join("<br>")}
+function errLines(errs){return (errs||[]).map(e=>`${esc(e.site||"")}：${e.step?esc(e.step)+"失敗，":""}錯誤代碼 ${esc(e.code||"unknown")}${e.message?`（${esc((String(e.message).split(/https?:/)[0].trim()||String(e.message)).slice(0,120))}）`:""}`).join("<br>")}
 function runScreen(){
   if(!market)return;
   const lim=k=>{const v=n($("sc_"+k).value);return ok(v)&&v>0?v:NaN};
@@ -2522,7 +2522,7 @@ async function screenFetch(){
   btn.disabled=true;msg.className="msg";msg.textContent="正在抓證交所與櫃買中心的全市場資料…";
   try{market=await loadMarket();
     const tse=market.list.filter(s=>s.mkt==="tse").length,otc=market.list.length-tse;
-    msg.innerHTML=`已抓到上市 ${tse} 檔、上櫃 ${otc} 檔的本益比資料。${market.partial?"（有一邊的資料不完整，只用了讀得到的部分）":""}${market.errs.length?`<br>部分失敗：<br>${errLines(market.errs)}`:""}`;
+    msg.innerHTML=`${tse&&otc?"":`${tse?"櫃買中心（上櫃）":"證交所（上市）"}的資料這次抓不到，下面只有${tse?"上市":"上櫃"}股票；可以稍後再按一次。<br>`}已抓到上市 ${tse} 檔、上櫃 ${otc} 檔的本益比資料。${market.partial?"（有一邊的資料不完整，只用了讀得到的部分）":""}${market.errs.length?`<br>部分失敗：<br>${errLines(market.errs)}`:""}`;
     if(market.errs.length)msg.className="msg err";
     runScreen();
     btn.disabled=false;if($("sc_cat").value!=="all"&&screenRows.length)deepCheck(); // 指定類型時直接開始分類
