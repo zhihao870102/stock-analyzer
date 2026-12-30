@@ -2738,7 +2738,7 @@ function goalRecHtml(v,N,T){
   [...stocks.values()].filter(d=>d.status==="holding"&&n(d.shares)>0).forEach(d=>{const a=analyze(d,T.total),px=a.price>0?a.price:n(d.cost)||0,mv=n(d.shares)*px;
     // 依配置角色拆：核心→市值型，防守→債券，收息→高股息 ETF／配息個股，成長衛星與戰術→其他
     const m=mixOf(a),oth=mv*(m.fast+m.other);cur.mkt+=mv*m.stalwart;cur.bond+=mv*m.bond;cur[a.etf?"div":"inc"]+=mv*m.slow;cur.other+=oth;
-    if(oth>0&&oth<mv*0.999)mixedOther.push([d.name||d.code,oth])});
+    if(oth>0&&oth<mv*0.999)mixedOther.push([d.name||d.code,oth,!!a.etf])});
   const curSum=Object.values(cur).reduce((x,y)=>x+y,0);
   const keys=Object.keys(REC_ROWS).filter(k=>rec[k]>0||cur[k]>0);
   const bar=o=>{const S=Object.values(o).reduce((x,y)=>x+y,0)||1;return `<div class="stack100">${keys.filter(k=>o[k]>S*0.002).map(k=>`<i style="flex:${o[k]/S};background:var(${REC_ROWS[k].color})" title="${REC_ROWS[k].name} ${pct(o[k]/S,0)}"></i>`).join("")}</div>`};
@@ -2758,7 +2758,7 @@ function goalRecHtml(v,N,T){
     <div class="tscroll"><table class="htable" style="min-width:720px;margin-top:8px"><thead><tr><th>類型</th><th>用途</th><th class="n">現在持有</th><th class="n">建議</th><th>調整</th><th>代表性標的（例子）</th></tr></thead><tbody>
       ${keys.map(k=>`<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(${REC_ROWS[k].color});margin-right:8px"></span>${REC_ROWS[k].name}</td><td><small>${REC_ROWS[k].use}</small></td><td class="n">${money(cur[k])}</td><td class="n"><b>${money(rec[k])}</b></td><td>${diffTxt(k)}</td><td><div class="cands" style="margin:0">${exChips(REC_ROWS[k].ex())||(k==="inc"?`<button type="button" class="cand ex" data-findcat="slow">找緩慢成長股 →</button>`:"")}</div></td></tr>`).join("")}
     </tbody></table></div>
-    ${hasOther?`<p class="note">「其他個股與 ETF」約 ${money(cur.other)}（快速成長股、成長型或主題型 ETF 等）波動較大，不適合放在 ${N} 年後要用的購屋錢裡。可以分批賣出，轉到上表建議買進的類型；想保留一部分當衛星持股，就把「目前投入股市」改成扣掉這部分的金額。${mixedOther.length?`其中 ${mixedOther.map(([nm,v])=>`${esc(nm)} 偏成長的部分約 ${money(v)}`).join("、")}：這是同一檔 ETF 的一部分，沒辦法單獨賣，要降低就得換成成分股真的以收息為主的標的。`:""}</p>`:""}
+    ${hasOther?`<p class="note">「其他個股與 ETF」約 ${money(cur.other)}（快速成長股、成長型或主題型 ETF 等）波動較大，不適合放在 ${N} 年後要用的購屋錢裡。可以分批賣出，轉到上表建議買進的類型；想保留一部分當衛星持股，就把「目前投入股市」改成扣掉這部分的金額。${mixedOther.length?`其中 ${mixedOther.map(([nm,v])=>`${esc(nm)} 偏成長的部分約 ${money(v)}`).join("、")}：這是依配置角色拆出來的一部分，不能只賣這部分${mixedOther.some(x=>x[2])?"；ETF 要降低，就得換成成分股真的以收息為主的標的":""}${mixedOther.some(x=>!x[2])?"；個股的比例可以在個股分析第 1 區修改":""}。`:""}</p>`:""}
     <h3 class="gh">每月 ${money(M)} 的定期定額</h3>
     <div class="tscroll"><table class="htable" style="min-width:600px"><thead><tr><th>期間</th><th>買什麼</th><th class="n">每月金額</th><th>原因</th></tr></thead><tbody>
       ${dca.map(r=>`<tr><td style="white-space:nowrap">${r[0]}</td><td>${r[1]}</td><td class="n">${money(Math.round(r[2]/100)*100)}</td><td><small>${r[3]}</small></td></tr>`).join("")}
