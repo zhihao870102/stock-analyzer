@@ -3371,11 +3371,11 @@ $("addCode").addEventListener("input",()=>{
   nameTimer=setTimeout(async()=>{
     if(nm.value.trim())return;
     if(mcpNs||market)nm.placeholder="查詢名稱中…";
-    let name="";try{name=await lookupName(code)}catch(e){}
+    let name="",bad=false;try{name=await lookupName(code)}catch(e){bad=true}
     if(seq!==nameSeq)return;
     nm.placeholder="";
     if(name&&!nm.value.trim()){nm.value=name;nm.dataset.auto="1"}
-    else if(!name&&mcpNs)nm.placeholder="查不到，請確認代號或自己填";
+    else if(!name&&mcpNs)nm.placeholder=bad?"連不上，可先留空":"查不到，請確認代號或自己填";
   },700);
 });
 $("addName").addEventListener("input",e=>{e.target.dataset.auto=""});
