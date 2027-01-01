@@ -55,7 +55,7 @@
   <div class="stack">
   <section>
     <h2>新增股票</h2>
-    <p class="hint">輸入代號後會自動帶出名稱（要用 Claude 桌面版，或加入 twstock 連接器），也會用來自動抓股價。觀察名單不用填股數和成本。</p>
+    <p class="hint">輸入代號後會自動帶出名稱<span id="addNeed">（要用 Claude 桌面版，或加入 twstock 連接器）</span>，也會用來自動抓股價。觀察名單不用填股數和成本。</p>
     <form id="addForm" class="addform" novalidate>
       <label class="f">代號<input id="addCode" type="text" placeholder="2330" autocomplete="off"></label>
       <label class="f">名稱（可留空）<input id="addName" type="text"></label>
@@ -1530,7 +1530,7 @@ async function fetchPrices(only){
   if(!codes.length){showFetch("清單裡沒有可以查詢的台股代號。範例股票（代號 DEMO 開頭）不是真的股票，所以不會抓價；請新增真實代號，例如 2330。");return}
   if(!canFetch()){showFetch("自動抓股價需要 Claude 桌面版，或先在 claude.ai 加入 twstock 連接器。現在可以在「個股分析」手動輸入目前股價。");return}
   const btn=$("btnFetch");btn.disabled=true;
-  showFetch(`正在向證交所查詢 ${codes.length} 檔股價。第一次使用時，Claude 會請你允許它使用內建瀏覽器。`,"busy");
+  showFetch(`正在向證交所查詢 ${codes.length} 檔股價…${STANDALONE?"":"第一次使用時，Claude 會請你允許它使用內建瀏覽器。"}`,"busy");
   const found={};let at="";
   try{
     for(let i=0;i<codes.length;i+=20){
@@ -3478,6 +3478,7 @@ if(STANDALONE){
     return{content:[{type:"text",text:t}]};
   }};
   document.querySelectorAll("[data-standalone]").forEach(el=>el.hidden=false);
+  $("addNeed").hidden=true;
 }else if(window.claude&&window.claude.use){window.claude.use("mcp").then(m=>{mcpNs=m;renderSharedBox();if(m)maybeRefreshShared();if(!m)$("btnFetch").title="需要 Claude 桌面版或 twstock 連接器才能自動抓股價"}).catch(()=>{})}
 })();
 </script>
